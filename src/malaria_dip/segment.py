@@ -32,19 +32,18 @@ def segment_parasites(rgb: np.ndarray) -> SegmentationResult:
     """Segment dark purple-stained parasite spots inside an erythrocyte."""
     enhanced_rgb, cell_mask = preprocess_cell(rgb)
 
-    # Green channel absorbs purple Giemsa stain most strongly
-    green = cv2.medianBlur(rgb, 3)[:, :, 1].astype(np.float32)
-    lab = cv2.cvtColor(cv2.medianBlur(rgb, 3), cv2.COLOR_RGB2LAB)
+    # Use CLAHE-enhanced RGB for Green & L*a*b* channels
+    green = enhanced_rgb[:, :, 1]
+    lab = cv2.cvtColor(enhanced_rgb, cv2.COLOR_RGB2LAB)
     a_ch = lab[:, :, 1].astype(np.float32)
 
     # Morphological Black-Hat isolates localized dark spots regardless of overall slide tint
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
-    blackhat = cv2.morphologyEx(green.astype(np.uint8), cv2.MORPH_BLACKHAT, kernel).astype(
-        np.float32
-    )
+    blackhat = cv2.morphologyEx(green, cv2.MORPH_BLACKHAT, kernel).astype(np.float32)
     blackhat *= cell_mask.astype(np.float32)
 
-    cell_pixels_g = green[cell_mask]
+    green_f = green.astype(np.float32)
+    cell_pixels_g = green_f[cell_mask]
     cell_pixels_a = a_ch[cell_mask]
 
     if cell_pixels_g.size > 0:
@@ -53,7 +52,7 @@ def segment_parasites(rgb: np.ndarray) -> SegmentationResult:
     else:
         med_g, med_a = 128.0, 128.0
 
-    g_drop = np.clip(med_g - green, 0.0, None) * cell_mask.astype(np.float32)
+    g_drop = np.clip(med_g - green_f, 0.0, None) * cell_mask.astype(np.float32)
     a_shift = np.clip(a_ch - med_a, 0.0, None) * cell_mask.astype(np.float32)
 
     spot_score = 0.65 * blackhat + 0.35 * g_drop + 0.50 * a_shift
@@ -81,12 +80,8 @@ def segment_parasites(rgb: np.ndarray) -> SegmentationResult:
     cell_area = max(float(cell_mask.sum()), 1.0)
     infected_area_ratio = min(total_parasite_area / cell_area, 1.0)
 
-    # Display-scaled Black-Hat map
-    bh_max = float(blackhat.max())
-    if bh_max > 0:
-        blackhat_map = np.clip((blackhat / bh_max) * 255.0, 0, 255).astype(np.uint8)
-    else:
-        blackhat_map = np.zeros_like(blackhat, dtype=np.uint8)
+    # Fixed-scale Black-Hat map so uninfected sensor noise does not appear artificially bright
+    blackhat_map = np.clip((blackhat / 80.0) * 255.0, 0, 255).astype(np.uint8)
 
     # Draw crisp crimson (#BA1A1A) contours around detected parasite spots on original RGB
     contour_overlay = rgb.copy()

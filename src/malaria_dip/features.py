@@ -38,7 +38,7 @@ def extract_features(rgb: np.ndarray) -> tuple[CellFeatures, SegmentationResult]
     seg = segment_parasites(rgb)
     mask = seg.cell_mask
 
-    denoised = cv2.medianBlur(rgb, 3)
+    denoised = seg.enhanced_rgb
     green = denoised[:, :, 1].astype(np.float32)
     lab = cv2.cvtColor(denoised, cv2.COLOR_RGB2LAB).astype(np.float32)
     hsv = cv2.cvtColor(denoised, cv2.COLOR_RGB2HSV).astype(np.float32)
@@ -74,16 +74,19 @@ def extract_features(rgb: np.ndarray) -> tuple[CellFeatures, SegmentationResult]
         hsv_s_mean = hsv_s_p95 = 0.0
         blackhat_max = blackhat_p95 = blackhat_mean = 0.0
 
-    # GLCM texture on quantized Green channel (32 levels)
-    g_quant = (denoised[:, :, 1] // 8).astype(np.uint8)
-    glcm = graycomatrix(
+    # GLCM texture strictly inside cell_mask (assign background to sentinel level 32)
+    g_quant = np.where(mask, (denoised[:, :, 1] // 8), 32).astype(np.uint8)
+    glcm_full = graycomatrix(
         g_quant,
         distances=[1, 2],
         angles=[0.0, np.pi / 4.0, np.pi / 2.0, 3.0 * np.pi / 4.0],
-        levels=32,
+        levels=33,
         symmetric=True,
-        normed=True,
+        normed=False,
     )
+    glcm = glcm_full[:32, :32, :, :].astype(np.float64)
+    totals = glcm.sum(axis=(0, 1), keepdims=True)
+    glcm = np.divide(glcm, totals, out=np.zeros_like(glcm), where=totals > 0)
     glcm_contrast = float(np.mean(graycoprops(glcm, "contrast")))
     glcm_homogeneity = float(np.clip(np.mean(graycoprops(glcm, "homogeneity")), 0.0, 1.0))
     glcm_energy = float(np.clip(np.mean(graycoprops(glcm, "energy")), 0.0, 1.0))

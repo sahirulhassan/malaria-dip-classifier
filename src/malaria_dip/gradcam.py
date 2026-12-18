@@ -17,53 +17,57 @@ IMAGENET_TRANSFORM = transforms.Compose(
 
 
 class MobileNetGradCAM:
-    """Compute Grad-CAM heatmaps on the final convolutional block of MobileNetV2."""
+    """Thread-safe Grad-CAM on the final convolutional block of MobileNetV2."""
 
     def __init__(self, model: MobileNetV2, device: torch.device) -> None:
         self.model = model
         self.device = device
-        self.activations: torch.Tensor | None = None
-        self.gradients: torch.Tensor | None = None
-
-        target_layer: torch.nn.Module = self.model.features[-1]
-        target_layer.register_forward_hook(self._save_activation)
-        target_layer.register_full_backward_hook(self._save_gradient)
-
-    def _save_activation(
-        self, _module: torch.nn.Module, _inputs: tuple[torch.Tensor, ...], output: torch.Tensor
-    ) -> None:
-        self.activations = output.detach()
-
-    def _save_gradient(
-        self,
-        _module: torch.nn.Module,
-        _grad_input: tuple[torch.Tensor, ...] | torch.Tensor,
-        grad_output: tuple[torch.Tensor, ...] | torch.Tensor,
-    ) -> None:
-        tensor_out = grad_output[0] if isinstance(grad_output, tuple) else grad_output
-        self.gradients = tensor_out.detach()
 
     def predict_with_cam(
         self, rgb: np.ndarray, cell_mask: np.ndarray | None = None
     ) -> tuple[int, float, np.ndarray]:
         """Return (predicted_class, prob_parasitized, rgb_gradcam_overlay)."""
         self.model.eval()
-        pil_img = Image.fromarray(rgb)
-        tensor = IMAGENET_TRANSFORM(pil_img).unsqueeze(0).to(self.device)  # type: ignore[union-attr]
-        tensor.requires_grad_(True)
+        captured_act: list[torch.Tensor] = []
+        captured_grad: list[torch.Tensor] = []
 
-        logits = self.model(tensor)
-        probs = torch.softmax(logits, dim=1)
-        prob_parasitized = float(probs[0, 1].item())
-        pred_class = int(torch.argmax(probs, dim=1).item())
+        def _fwd_hook(
+            _m: torch.nn.Module, _in: tuple[torch.Tensor, ...], out: torch.Tensor
+        ) -> None:
+            captured_act.append(out.detach())
 
-        self.model.zero_grad()
-        # Highlight evidence for Parasitized class (index 1)
-        logits[0, 1].backward()
+        def _bwd_hook(
+            _m: torch.nn.Module,
+            _gin: tuple[torch.Tensor, ...] | torch.Tensor,
+            gout: tuple[torch.Tensor, ...] | torch.Tensor,
+        ) -> None:
+            t_out = gout[0] if isinstance(gout, tuple) else gout
+            captured_grad.append(t_out.detach())
 
-        assert self.activations is not None and self.gradients is not None
-        weights = self.gradients.mean(dim=(2, 3), keepdim=True)
-        cam = torch.relu((weights * self.activations).sum(dim=1)).squeeze(0).cpu().numpy()
+        target_layer: torch.nn.Module = self.model.features[-1]
+        h_fwd = target_layer.register_forward_hook(_fwd_hook)
+        h_bwd = target_layer.register_full_backward_hook(_bwd_hook)
+
+        try:
+            pil_img = Image.fromarray(rgb)
+            tensor = IMAGENET_TRANSFORM(pil_img).unsqueeze(0).to(self.device)  # type: ignore[union-attr]
+
+            logits = self.model(tensor)
+            probs = torch.softmax(logits, dim=1)
+            prob_parasitized = float(probs[0, 1].item())
+            pred_class = int(torch.argmax(probs, dim=1).item())
+
+            self.model.zero_grad()
+            logits[0, 1].backward()
+
+            activations = captured_act[0]
+            gradients = captured_grad[0]
+        finally:
+            h_fwd.remove()
+            h_bwd.remove()
+
+        weights = gradients.mean(dim=(2, 3), keepdim=True)
+        cam = torch.relu((weights * activations).sum(dim=1)).squeeze(0).cpu().numpy()
 
         cam_max = float(cam.max())
         if cam_max > 0:
@@ -77,9 +81,11 @@ class MobileNetGradCAM:
         heatmap_bgr = cv2.applyColorMap(
             np.clip(cam_resized * 255.0, 0, 255).astype(np.uint8), cv2.COLORMAP_JET
         )
-        heatmap_rgb = cv2.cvtColor(heatmap_bgr, cv2.COLOR_BGR2RGB)
-        overlay = cv2.addWeighted(rgb, 0.58, heatmap_rgb, 0.42, 0)
-        if cell_mask is not None:
-            overlay[~cell_mask] = 0
+        heatmap_rgb = cv2.cvtColor(heatmap_bgr, cv2.COLOR_BGR2RGB).astype(np.float32)
 
-        return pred_class, prob_parasitized, overlay
+        # Alpha-blend proportional to activation intensity so inactive regions keep original colors
+        alpha = np.clip(cam_resized, 0.0, 1.0)[:, :, None] * 0.55
+        if pred_class == 0 and prob_parasitized < 0.25:
+            alpha *= 0.2
+        overlay = np.clip(rgb.astype(np.float32) * (1.0 - alpha) + heatmap_rgb * alpha, 0, 255)
+        return pred_class, prob_parasitized, overlay.astype(np.uint8)

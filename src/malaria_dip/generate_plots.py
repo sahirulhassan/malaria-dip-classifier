@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 
 import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -13,8 +16,6 @@ from malaria_dip.gradcam import MobileNetGradCAM
 from malaria_dip.schemas import BenchmarkReport, FeatureImportanceItem, ModelEvaluation
 from malaria_dip.segment import segment_parasites
 from malaria_dip.train_cnn import build_mobilenet_v2
-
-matplotlib.use("Agg")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -128,7 +129,7 @@ def plot_feature_importance(importances: list[FeatureImportanceItem]) -> None:
 
 def plot_pipeline_montage() -> None:
     _, test_samples = get_train_test_split()
-    p_samples = [s for s in test_samples if s.label == 1][:2]
+    p_samples = [s for s in test_samples if s.label == 1][1:3]
     u_samples = [s for s in test_samples if s.label == 0][:2]
     chosen = p_samples + u_samples
 

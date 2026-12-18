@@ -3,18 +3,18 @@
     {
       "model_name": "Rule-Based DIP (Black-Hat + Area)",
       "paradigm": "Pure DIP",
-      "accuracy": 0.96,
-      "precision": 0.9509803921568627,
+      "accuracy": 0.95,
+      "precision": 0.9326923076923077,
       "recall": 0.97,
-      "f1_score": 0.9603960396039604,
-      "roc_auc": 0.9712500000000001,
+      "f1_score": 0.9509803921568627,
+      "roc_auc": 0.9669000000000001,
       "cv_accuracy_mean": null,
       "cv_accuracy_std": null,
       "latency_ms": 0.1,
       "confusion_matrix": [
         [
-          95,
-          5
+          93,
+          7
         ],
         [
           3,
@@ -23,32 +23,31 @@
       ],
       "fpr": [
         0.0,
-        0.03,
-        0.05,
-        0.05,
-        0.07,
-        0.09,
-        0.13,
-        0.13,
-        0.18,
-        0.2,
+        0.04,
+        0.19,
+        0.19,
         0.23,
+        0.27,
         0.28,
-        0.34,
+        0.3,
+        0.36,
+        0.38,
         0.42,
-        0.54,
-        0.66,
+        0.51,
+        0.53,
+        0.61,
+        0.67,
         0.72,
-        0.83,
-        0.92,
+        0.76,
+        0.8,
+        0.9,
+        0.93,
+        0.94,
+        0.99,
         1.0
       ],
       "tpr": [
         0.0,
-        0.96,
-        0.96,
-        0.97,
-        0.97,
         0.97,
         0.97,
         0.98,
@@ -61,6 +60,13 @@
         0.99,
         0.99,
         0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        1.0,
+        1.0,
+        1.0,
         1.0,
         1.0,
         1.0
@@ -69,14 +75,54 @@
     {
       "model_name": "Classical DIP + k-NN (k=5)",
       "paradigm": "Classical ML",
+      "accuracy": 0.975,
+      "precision": 0.9797979797979798,
+      "recall": 0.97,
+      "f1_score": 0.9748743718592965,
+      "roc_auc": 0.97795,
+      "cv_accuracy_mean": 0.9800000000000001,
+      "cv_accuracy_std": 0.009185586535436937,
+      "latency_ms": 0.11028850014554337,
+      "confusion_matrix": [
+        [
+          98,
+          2
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "fpr": [
+        0.0,
+        0.01,
+        0.02,
+        0.02,
+        0.04,
+        0.13,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.95,
+        0.96,
+        0.97,
+        0.97,
+        0.97,
+        1.0
+      ]
+    },
+    {
+      "model_name": "Classical DIP + Random Forest",
+      "paradigm": "Classical ML",
       "accuracy": 0.965,
       "precision": 0.9603960396039604,
       "recall": 0.97,
       "f1_score": 0.9651741293532339,
-      "roc_auc": 0.9833000000000001,
-      "cv_accuracy_mean": 0.975,
-      "cv_accuracy_std": 0.00395284707521046,
-      "latency_ms": 0.11781999986851588,
+      "roc_auc": 0.99395,
+      "cv_accuracy_mean": 0.9712500000000001,
+      "cv_accuracy_std": 0.01159202311936963,
+      "latency_ms": 0.45308850007131696,
       "confusion_matrix": [
         [
           96,
@@ -89,91 +135,59 @@
       ],
       "fpr": [
         0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
         0.01,
-        0.03,
-        0.04,
-        0.1,
+        0.01,
+        0.02,
+        0.02,
+        0.06,
+        0.08,
+        0.13,
+        0.13,
+        0.14,
+        0.15,
+        0.22,
+        0.26,
+        0.27,
+        0.27,
+        0.33,
+        0.37,
+        0.44,
+        0.58,
         1.0
       ],
       "tpr": [
         0.0,
+        0.36,
+        0.54,
+        0.7,
+        0.74,
+        0.75,
+        0.79,
+        0.81,
+        0.89,
+        0.92,
+        0.92,
+        0.96,
         0.96,
         0.97,
         0.97,
-        0.98,
-        1.0
-      ]
-    },
-    {
-      "model_name": "Classical DIP + Random Forest",
-      "paradigm": "Classical ML",
-      "accuracy": 0.97,
-      "precision": 0.97,
-      "recall": 0.97,
-      "f1_score": 0.97,
-      "roc_auc": 0.996,
-      "cv_accuracy_mean": 0.9737500000000001,
-      "cv_accuracy_std": 0.00467707173346741,
-      "latency_ms": 0.4558189999079332,
-      "confusion_matrix": [
-        [
-          97,
-          3
-        ],
-        [
-          3,
-          97
-        ]
-      ],
-      "fpr": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.02,
-        0.02,
-        0.07,
-        0.08,
-        0.12,
-        0.12,
-        0.14,
-        0.15,
-        0.24,
-        0.27,
-        0.28,
-        0.32,
-        0.38,
-        0.51,
-        1.0
-      ],
-      "tpr": [
-        0.0,
-        0.52,
-        0.66,
-        0.68,
-        0.76,
-        0.78,
-        0.81,
-        0.85,
-        0.89,
-        0.92,
-        0.94,
-        0.94,
         0.97,
         0.97,
         0.98,
         0.98,
         0.99,
         0.99,
-        1.0,
-        1.0,
+        0.99,
+        0.99,
         1.0,
         1.0,
         1.0,
@@ -185,22 +199,22 @@
     {
       "model_name": "Classical DIP + SVM (RBF)",
       "paradigm": "Classical ML",
-      "accuracy": 0.965,
-      "precision": 0.9514563106796117,
-      "recall": 0.98,
-      "f1_score": 0.9655172413793104,
-      "roc_auc": 0.9948000000000001,
-      "cv_accuracy_mean": 0.97625,
-      "cv_accuracy_std": 0.004677071733467411,
-      "latency_ms": 0.04792549996636808,
+      "accuracy": 0.975,
+      "precision": 0.9797979797979798,
+      "recall": 0.97,
+      "f1_score": 0.9748743718592965,
+      "roc_auc": 0.9953,
+      "cv_accuracy_mean": 0.9775,
+      "cv_accuracy_std": 0.011592023119369639,
+      "latency_ms": 0.056320499861612916,
       "confusion_matrix": [
         [
-          95,
-          5
+          98,
+          2
         ],
         [
-          2,
-          98
+          3,
+          97
         ]
       ],
       "fpr": [
@@ -209,23 +223,19 @@
         0.0,
         0.01,
         0.01,
-        0.02,
-        0.02,
-        0.04,
-        0.04,
-        0.17,
-        0.17,
-        0.2,
-        0.2,
+        0.03,
+        0.03,
+        0.1,
+        0.1,
+        0.31,
+        0.31,
         1.0
       ],
       "tpr": [
         0.0,
         0.01,
-        0.87,
-        0.87,
-        0.96,
-        0.96,
+        0.94,
+        0.94,
         0.97,
         0.97,
         0.98,
@@ -241,112 +251,112 @@
     {
       "feature": "infected_area_ratio",
       "label": "Infected Area Ratio",
-      "importance": 0.15997241710371846
+      "importance": 0.1876453756783223
     },
     {
       "feature": "max_blob_area",
       "label": "Largest Blob Area (px)",
-      "importance": 0.14588655602423234
-    },
-    {
-      "feature": "total_parasite_area",
-      "label": "Total Parasite Area (px)",
-      "importance": 0.12509771168351752
-    },
-    {
-      "feature": "max_eccentricity",
-      "label": "Max Blob Eccentricity",
-      "importance": 0.105613567806016
-    },
-    {
-      "feature": "blob_count",
-      "label": "Parasite Blob Count",
-      "importance": 0.09778014761825733
+      "importance": 0.15671352061607371
     },
     {
       "feature": "green_drop_max",
       "label": "Green Channel Max Drop",
-      "importance": 0.08903451264117918
+      "importance": 0.12512230879012468
+    },
+    {
+      "feature": "total_parasite_area",
+      "label": "Total Parasite Area (px)",
+      "importance": 0.1168490475570096
     },
     {
       "feature": "blackhat_max",
       "label": "Black-Hat Peak Contrast",
-      "importance": 0.05493092320079337
+      "importance": 0.08915999865156889
     },
     {
-      "feature": "blackhat_mean",
-      "label": "Black-Hat Mean",
-      "importance": 0.048904992316767135
+      "feature": "max_eccentricity",
+      "label": "Max Blob Eccentricity",
+      "importance": 0.05694634292624503
     },
     {
       "feature": "lab_a_max",
       "label": "L*a*b* a* Peak",
-      "importance": 0.0370646987209951
+      "importance": 0.055634723321738744
     },
     {
       "feature": "green_min",
       "label": "Green Channel Min",
-      "importance": 0.025509763661957865
+      "importance": 0.0444831195569094
+    },
+    {
+      "feature": "blob_count",
+      "label": "Parasite Blob Count",
+      "importance": 0.03192219552306803
+    },
+    {
+      "feature": "blackhat_mean",
+      "label": "Black-Hat Mean",
+      "importance": 0.030362769192548263
     },
     {
       "feature": "blackhat_p95",
       "label": "Black-Hat 95th Percentile",
-      "importance": 0.01909029153460198
-    },
-    {
-      "feature": "lbp_entropy",
-      "label": "LBP Texture Entropy",
-      "importance": 0.018483971284748123
+      "importance": 0.018983595300921245
     },
     {
       "feature": "lab_l_min",
       "label": "L*a*b* L* Min",
-      "importance": 0.018401159955219175
+      "importance": 0.017938731261377065
     },
     {
       "feature": "lab_a_std",
       "label": "L*a*b* a* Std Dev",
-      "importance": 0.009225320728909546
+      "importance": 0.01241807181648308
     },
     {
       "feature": "hsv_s_mean",
       "label": "HSV Saturation Mean",
-      "importance": 0.008691823405865527
-    },
-    {
-      "feature": "lab_a_p95",
-      "label": "L*a*b* a* 95th Percentile",
-      "importance": 0.006284959607235222
-    },
-    {
-      "feature": "hsv_s_p95",
-      "label": "HSV Saturation 95th Percentile",
-      "importance": 0.006017457586996376
+      "importance": 0.009265133159385899
     },
     {
       "feature": "glcm_contrast",
       "label": "GLCM Contrast",
-      "importance": 0.00562006865466935
+      "importance": 0.008396817360555817
+    },
+    {
+      "feature": "lab_a_p95",
+      "label": "L*a*b* a* 95th Percentile",
+      "importance": 0.008032584778679859
+    },
+    {
+      "feature": "hsv_s_p95",
+      "label": "HSV Saturation 95th Percentile",
+      "importance": 0.007508357401089174
     },
     {
       "feature": "green_p05",
       "label": "Green Channel 5th Percentile",
-      "importance": 0.0052528384936225535
+      "importance": 0.006740347071764766
     },
     {
-      "feature": "green_std",
-      "label": "Green Channel Std Dev",
-      "importance": 0.004708381755372074
-    },
-    {
-      "feature": "glcm_energy",
-      "label": "GLCM Energy",
-      "importance": 0.0045658001514848005
+      "feature": "lbp_entropy",
+      "label": "LBP Texture Entropy",
+      "importance": 0.004814640258770725
     },
     {
       "feature": "glcm_homogeneity",
       "label": "GLCM Homogeneity",
-      "importance": 0.003862636063841114
+      "importance": 0.004212202205226009
+    },
+    {
+      "feature": "green_std",
+      "label": "Green Channel Std Dev",
+      "importance": 0.003975944482905337
+    },
+    {
+      "feature": "glcm_energy",
+      "label": "GLCM Energy",
+      "importance": 0.0028741730892323483
     }
   ]
 }
