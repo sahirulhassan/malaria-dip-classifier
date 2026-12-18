@@ -1,0 +1,57 @@
+[project]
+name = "malaria-dip-classifier"
+version = "0.1.0"
+description = "Automated Malaria Parasite Detection & Classification in Blood Smear Microscopy (CS457 DIP)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "joblib>=1.4.2",
+    "matplotlib>=3.10.0",
+    "numpy>=2.1.0",
+    "opencv-python-headless>=4.11.0",
+    "pandas>=2.2.3",
+    "pillow>=11.1.0",
+    "pydantic>=2.10.0",
+    "scikit-image>=0.25.0",
+    "scikit-learn>=1.6.1",
+    "scipy>=1.15.0",
+    "streamlit>=1.42.0",
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "ruff>=0.9.6",
+    "ty>=0.0.1a7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/malaria_dip"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

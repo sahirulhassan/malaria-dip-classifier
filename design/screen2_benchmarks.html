@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CS457 · Malaria Microscopy Workbench — Model Benchmarks</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#410002",
+            "secondary": "#006a63",
+            "on-tertiary-container": "#ef453c",
+            "surface": "#f8f9fa",
+            "on-primary-container": "#7c839b",
+            "inverse-primary": "#bec6e0",
+            "secondary-fixed-dim": "#80d5cb",
+            "surface-container-low": "#f3f4f5",
+            "on-secondary": "#ffffff",
+            "primary": "#000000",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "on-primary-fixed": "#131b2e",
+            "surface-dim": "#d9dadb",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#565e74",
+            "on-primary-fixed-variant": "#3f465c",
+            "on-secondary-container": "#006f67",
+            "background": "#f8f9fa",
+            "surface-bright": "#f8f9fa",
+            "primary-container": "#131b2e",
+            "inverse-surface": "#2e3132",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#00504a",
+            "outline": "#76777d",
+            "error": "#ba1a1a",
+            "primary-fixed": "#dae2fd",
+            "on-error": "#ffffff",
+            "on-surface": "#191c1d",
+            "on-secondary-fixed": "#00201d",
+            "surface-variant": "#e1e3e4",
+            "on-tertiary-fixed-variant": "#93000b",
+            "secondary-fixed": "#9cf2e8",
+            "tertiary-fixed": "#ffdad6",
+            "primary-fixed-dim": "#bec6e0",
+            "inverse-on-surface": "#f0f1f2",
+            "tertiary-fixed-dim": "#ffb4ab",
+            "surface-container-high": "#e7e8e9",
+            "surface-container-highest": "#e1e3e4",
+            "secondary-container": "#99efe5",
+            "surface-container": "#edeeef",
+            "error-container": "#ffdad6",
+            "tertiary": "#000000",
+            "on-background": "#191c1d",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#45464d",
+            "on-tertiary-fixed": "#410002"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["IBM Plex Sans"],
+            "label-lg": ["IBM Plex Sans"],
+            "headline-md": ["IBM Plex Sans"],
+            "body-lg": ["IBM Plex Sans"],
+            "body-md": ["IBM Plex Sans"],
+            "body-sm": ["IBM Plex Sans"],
+            "headline-lg": ["IBM Plex Sans"],
+            "metric-md": ["IBM Plex Mono"],
+            "metric-lg": ["IBM Plex Mono"],
+            "label-md": ["IBM Plex Sans"],
+            "headline-sm": ["IBM Plex Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "metric-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "metric-lg": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top h-12 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full px-6 h-12">
+<div class="flex items-center gap-8">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CS457 · Malaria Microscopy Workbench</span>
+<nav class="hidden md:flex items-center gap-6 h-12 pt-1">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">Cell Inspector</a>
+<a class="text-label-lg font-label-lg border-b-2 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary pb-1 transition-colors duration-150" href="#">Model Benchmarks</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">Methodology</a>
+</nav>
+</div>
+<div class="flex items-center">
+<span class="font-metric-md text-metric-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-0.5 rounded-lg tabular-nums">NIH Dataset2 · N=1,000</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+<!-- Page Title Strip -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-2 border-b border-outline-variant">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Model Benchmarks</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Quantitative evaluation of classical digital image processing (DIP) pipelines against fine-tuned deep learning architectures on NIH Dataset2.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>CPU Inference · Single-Thread Latency</span>
+</div>
+</div>
+<!-- 1. Top 4-column KPI summary strip -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">CLASSICAL DIP + SVM</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums mt-2">92.5%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Accuracy, 5-Fold CV</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">MOBILENETV2 (CNN)</div>
+<div class="font-metric-lg text-metric-lg text-secondary tabular-nums mt-2">96.5%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Accuracy, Holdout Test</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">DATASET COHORT</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums mt-2">1,000 Cells</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">500 Parasitized / 500 Uninfected</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">VALIDATION SPLIT</div>
+<div class="font-metric-lg text-metric-lg text-on-surface tabular-nums mt-2">80 / 20</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Stratified + 5-Fold CV</div>
+</div>
+</section>
+<!-- 2. Head-to-Head Model Benchmark Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-space-md py-3 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Head-to-Head Model Benchmark</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Evaluated on N=200 Holdout / 5-Fold Stratified CV</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant">Method</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant">Paradigm</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant text-right">Accuracy</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant text-right">Precision</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant text-right">Recall</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant text-right">F1-Score</th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm uppercase text-on-surface-variant text-right">CPU Latency</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3 px-space-md font-body-md text-body-md text-on-surface font-medium">Rule-Based DIP (Black-Hat + Area)</td>
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant">Pure DIP</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">86.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">84.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">88.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">86.2%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-secondary text-right tabular-nums">9 ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3 px-space-md font-body-md text-body-md text-on-surface font-medium">Classical DIP + k-NN (k=5)</td>
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant">Classical ML</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">89.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">89.1%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">90.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">89.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">11 ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3 px-space-md font-body-md text-body-md text-on-surface font-medium">Classical DIP + Random Forest</td>
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant">Classical ML</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">91.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">92.7%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">90.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">91.3%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">13 ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3 px-space-md font-body-md text-body-md text-on-surface font-medium">Classical DIP + SVM (RBF)</td>
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant">Classical ML</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">92.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">93.8%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">91.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">92.4%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface text-right tabular-nums">14 ms</td>
+</tr>
+<tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-3 px-space-md font-body-md text-body-md text-on-surface font-semibold">MobileNetV2 (Fine-Tuned)</td>
+<td class="py-3 px-space-md font-body-sm text-body-sm text-secondary font-medium">Deep Learning</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-secondary font-semibold text-right tabular-nums">96.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-secondary font-semibold text-right tabular-nums">97.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-secondary font-semibold text-right tabular-nums">96.0%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-secondary font-semibold text-right tabular-nums">96.5%</td>
+<td class="py-3 px-space-md font-metric-md text-metric-md text-on-surface-variant text-right tabular-nums">28 ms</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 3. Two-column analytical visualization grid -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Left Panel: 2x2 Confusion Matrix Comparison -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2x2 Confusion Matrix Comparison</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Holdout N=200</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5">
+<!-- Matrix 1: DIP + SVM -->
+<div>
+<div class="font-label-lg text-label-lg text-on-surface mb-3 text-center">Classical DIP + SVM (RBF)</div>
+<div class="flex items-center">
+<div class="w-5 -rotate-90 font-label-sm text-label-sm uppercase text-on-surface-variant whitespace-nowrap text-center">Actual</div>
+<div class="flex-1">
+<div class="grid grid-cols-2 gap-1.5 text-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pred: Pos</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pred: Neg</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<div class="bg-secondary-container/70 border border-secondary/30 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-secondary-container">TP</div>
+<div class="font-metric-lg text-metric-lg text-on-secondary-container tabular-nums">91</div>
+</div>
+<div class="bg-error-container/60 border border-error/30 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-error-container">FN</div>
+<div class="font-metric-lg text-metric-lg text-on-error-container tabular-nums">9</div>
+</div>
+<div class="bg-error-container/60 border border-error/30 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-error-container">FP</div>
+<div class="font-metric-lg text-metric-lg text-on-error-container tabular-nums">6</div>
+</div>
+<div class="bg-secondary-container/70 border border-secondary/30 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-secondary-container">TN</div>
+<div class="font-metric-lg text-metric-lg text-on-secondary-container tabular-nums">94</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant text-center mt-2">Predicted</div>
+</div>
+</div>
+</div>
+<!-- Matrix 2: MobileNetV2 -->
+<div>
+<div class="font-label-lg text-label-lg text-on-surface mb-3 text-center">MobileNetV2 (Fine-Tuned)</div>
+<div class="flex items-center">
+<div class="w-5 -rotate-90 font-label-sm text-label-sm uppercase text-on-surface-variant whitespace-nowrap text-center">Actual</div>
+<div class="flex-1">
+<div class="grid grid-cols-2 gap-1.5 text-center mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pred: Pos</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pred: Neg</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<div class="bg-secondary-container border border-secondary/40 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-secondary-container">TP</div>
+<div class="font-metric-lg text-metric-lg text-on-secondary-container tabular-nums">96</div>
+</div>
+<div class="bg-error-container/40 border border-error/20 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-error-container">FN</div>
+<div class="font-metric-lg text-metric-lg text-on-error-container tabular-nums">4</div>
+</div>
+<div class="bg-error-container/40 border border-error/20 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-error-container">FP</div>
+<div class="font-metric-lg text-metric-lg text-on-error-container tabular-nums">3</div>
+</div>
+<div class="bg-secondary-container border border-secondary/40 rounded p-3 text-center">
+<div class="font-label-sm text-label-sm text-on-secondary-container">TN</div>
+<div class="font-metric-lg text-metric-lg text-on-secondary-container tabular-nums">97</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant text-center mt-2">Predicted</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Positive Class: Parasitized (n=100)</span>
+<span>Negative Class: Uninfected (n=100)</span>
+</div>
+</div>
+<!-- Right Panel: ROC Curve Comparison (AUC) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">ROC Curve Comparison (AUC)</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">TPR vs. FPR</span>
+</div>
+<div class="py-3 flex-1 flex items-center justify-center">
+<svg aria-label="ROC Curve Comparison" class="w-full h-auto max-h-[260px]" role="img" viewbox="0 0 420 260">
+<!-- Grid lines -->
+<g stroke="#e1e3e4" stroke-width="1">
+<line x1="50" x2="50" y1="20" y2="220"></line>
+<line x1="135" x2="135" y1="20" y2="220"></line>
+<line x1="220" x2="220" y1="20" y2="220"></line>
+<line x1="305" x2="305" y1="20" y2="220"></line>
+<line x1="390" x2="390" y1="20" y2="220"></line>
+<line x1="50" x2="390" y1="20" y2="20"></line>
+<line x1="50" x2="390" y1="70" y2="70"></line>
+<line x1="50" x2="390" y1="120" y2="120"></line>
+<line x1="50" x2="390" y1="170" y2="170"></line>
+<line x1="50" x2="390" y1="220" y2="220"></line>
+</g>
+<!-- Diagonal random chance -->
+<line stroke="#76777d" stroke-dasharray="4 4" stroke-width="1.25" x1="50" x2="390" y1="220" y2="20"></line>
+<!-- Rule-Based DIP (AUC = 0.891) -->
+<path d="M 50 220 L 67 160 L 101 110 L 152 72 L 220 48 L 305 30 L 390 20" fill="none" stroke="#76777d" stroke-width="1.75"></path>
+<!-- DIP + RF (AUC = 0.948) -->
+<path d="M 50 220 L 60 130 L 84 80 L 118 50 L 186 32 L 288 23 L 390 20" fill="none" stroke="#3f465c" stroke-dasharray="6 3" stroke-width="2"></path>
+<!-- DIP + SVM (AUC = 0.962) -->
+<path d="M 50 220 L 57 110 L 74 62 L 105 38 L 165 26 L 260 21 L 390 20" fill="none" stroke="#191c1d" stroke-width="2"></path>
+<!-- MobileNetV2 (AUC = 0.991) -->
+<path d="M 50 220 L 53 70 L 60 36 L 75 24 L 120 21 L 390 20" fill="none" stroke="#006a63" stroke-width="2.5"></path>
+<!-- Y-Axis Ticks -->
+<g fill="#45464d" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">
+<text x="42" y="24">1.0</text>
+<text x="42" y="74">0.75</text>
+<text x="42" y="124">0.50</text>
+<text x="42" y="174">0.25</text>
+<text x="42" y="224">0.0</text>
+</g>
+<!-- X-Axis Ticks -->
+<g fill="#45464d" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">
+<text x="50" y="236">0.0</text>
+<text x="135" y="236">0.25</text>
+<text x="220" y="236">0.50</text>
+<text x="305" y="236">0.75</text>
+<text x="390" y="236">1.0</text>
+</g>
+<!-- Axis Labels -->
+<text fill="#45464d" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="220" y="254">False Positive Rate (1 - Specificity)</text>
+<text fill="#45464d" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(-90 14 120)" x="14" y="120">True Positive Rate</text>
+</svg>
+</div>
+<!-- Crisp Legend -->
+<div class="pt-3 border-t border-outline-variant grid grid-cols-2 sm:grid-cols-4 gap-2 text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-secondary inline-block"></span>
+<span class="text-on-surface font-medium">MobileNetV2</span>
+<span class="font-metric-md text-on-surface-variant tabular-nums">0.991</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-on-surface inline-block"></span>
+<span class="text-on-surface font-medium">DIP+SVM</span>
+<span class="font-metric-md text-on-surface-variant tabular-nums">0.962</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-on-primary-fixed-variant inline-block"></span>
+<span class="text-on-surface font-medium">DIP+RF</span>
+<span class="font-metric-md text-on-surface-variant tabular-nums">0.948</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-0.5 bg-outline inline-block"></span>
+<span class="text-on-surface font-medium">Rule DIP</span>
+<span class="font-metric-md text-on-surface-variant tabular-nums">0.891</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Bottom Panel: Top Handcrafted DIP Feature Importance (Random Forest) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Top Handcrafted DIP Feature Importance (Random Forest)</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Mean Decrease in Impurity (Gini)</span>
+</div>
+<div class="mt-4 space-y-3">
+<!-- Feature 1 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">Parasite Area Ratio</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-secondary h-full" style="width: 100%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.284</div>
+</div>
+<!-- Feature 2 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">Black-Hat Peak Contrast</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-on-surface h-full" style="width: 76.7%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.218</div>
+</div>
+<!-- Feature 3 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">L*a*b* a* 95th Percentile</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-on-surface h-full" style="width: 58.1%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.165</div>
+</div>
+<!-- Feature 4 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">Green Channel Min</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-on-primary-fixed-variant h-full" style="width: 50.0%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.142</div>
+</div>
+<!-- Feature 5 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">Blob Count</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-on-primary-fixed-variant h-full" style="width: 38.0%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.108</div>
+</div>
+<!-- Feature 6 -->
+<div class="grid grid-cols-12 items-center gap-3">
+<div class="col-span-5 sm:col-span-3 font-body-md text-body-md text-on-surface">GLCM Contrast</div>
+<div class="col-span-5 sm:col-span-8 bg-surface-container-low h-5 rounded-sm overflow-hidden border border-outline-variant/50">
+<div class="bg-outline h-full" style="width: 29.2%;"></div>
+</div>
+<div class="col-span-2 sm:col-span-1 font-metric-md text-metric-md text-on-surface text-right tabular-nums">0.083</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

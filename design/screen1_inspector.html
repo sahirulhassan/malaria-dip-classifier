@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CS457 · Malaria Microscopy Workbench</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "primary-container": "#131b2e",
+            "on-secondary-container": "#006f67",
+            "error-container": "#ffdad6",
+            "surface-dim": "#d9dadb",
+            "on-error-container": "#93000a",
+            "secondary": "#006a63",
+            "on-secondary-fixed-variant": "#00504a",
+            "outline": "#76777d",
+            "on-tertiary-fixed-variant": "#93000b",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e1e3e4",
+            "on-surface-variant": "#45464d",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed": "#ffdad6",
+            "surface": "#f8f9fa",
+            "surface-container": "#edeeef",
+            "secondary-container": "#99efe5",
+            "primary-fixed": "#dae2fd",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#80d5cb",
+            "on-tertiary-container": "#ef453c",
+            "on-tertiary-fixed": "#410002",
+            "surface-bright": "#f8f9fa",
+            "background": "#f8f9fa",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed": "#00201d",
+            "inverse-primary": "#bec6e0",
+            "inverse-surface": "#2e3132",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-variant": "#e1e3e4",
+            "on-background": "#191c1d",
+            "on-surface": "#191c1d",
+            "on-primary": "#ffffff",
+            "tertiary": "#000000",
+            "outline-variant": "#c6c6cd",
+            "tertiary-fixed-dim": "#ffb4ab",
+            "primary": "#000000",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#9cf2e8",
+            "on-primary-fixed": "#131b2e",
+            "surface-tint": "#565e74",
+            "tertiary-container": "#410002",
+            "primary-fixed-dim": "#bec6e0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["IBM Plex Sans"],
+            "headline-lg": ["IBM Plex Sans"],
+            "label-lg": ["IBM Plex Sans"],
+            "label-md": ["IBM Plex Sans"],
+            "metric-md": ["IBM Plex Mono"],
+            "headline-md": ["IBM Plex Sans"],
+            "headline-sm": ["IBM Plex Sans"],
+            "body-lg": ["IBM Plex Sans"],
+            "body-sm": ["IBM Plex Sans"],
+            "metric-lg": ["IBM Plex Mono"],
+            "label-sm": ["IBM Plex Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "metric-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top h-12 flex justify-between items-center w-full px-6 shrink-0">
+<div class="flex items-center gap-8">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CS457 · Malaria Microscopy Workbench</span>
+<nav class="hidden md:flex items-center gap-6 h-12 pt-1">
+<a class="text-label-lg font-label-lg border-b-2 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary pb-1 transition-colors duration-150" href="#">Cell Inspector</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">Model Benchmarks</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">Methodology</a>
+</nav>
+</div>
+<div class="flex items-center">
+<span class="text-label-md font-label-md text-on-surface-variant bg-surface-container-low border border-outline-variant px-2.5 py-0.5 rounded">NIH Dataset2 · N=1,000</span>
+</div>
+</header>
+<div class="flex-1 flex flex-col lg:flex-row">
+<aside class="w-full lg:w-[260px] shrink-0 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-5 flex flex-col gap-6">
+<section class="flex flex-col gap-3">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SPECIMEN INPUT</h2>
+<label class="border border-dashed border-outline-variant hover:border-primary rounded-lg p-4 flex flex-col items-center justify-center text-center cursor-pointer bg-surface transition-colors duration-150" for="file-upload">
+<span class="material-symbols-outlined text-on-surface-variant mb-1.5" data-icon="upload_file">upload_file</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Drop blood smear PNG or browse</span>
+<input accept="image/png" class="hidden" id="file-upload" type="file"/>
+</label>
+<button class="w-full bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface font-label-lg text-label-lg py-2 px-3 rounded-lg transition-colors duration-150 flex items-center justify-center gap-2" id="random-cell-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="shuffle">shuffle</span>
+<span>Load Random Test Cell</span>
+</button>
+</section>
+<hr class="border-outline-variant"/>
+<section class="flex flex-col gap-3">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CLASSIFIER ENGINE</h2>
+<div class="flex flex-col gap-2.5" id="classifier-group">
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input checked="" class="mt-0.5 text-primary border-outline-variant focus:ring-primary" name="classifier" type="radio" value="svm"/>
+<span class="font-body-sm text-body-sm text-on-surface">Classical DIP + SVM (RBF)</span>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input class="mt-0.5 text-primary border-outline-variant focus:ring-primary" name="classifier" type="radio" value="rf"/>
+<span class="font-body-sm text-body-sm text-on-surface">Classical DIP + Random Forest</span>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input class="mt-0.5 text-primary border-outline-variant focus:ring-primary" name="classifier" type="radio" value="mobilenet"/>
+<span class="font-body-sm text-body-sm text-on-surface">MobileNetV2 (Fine-Tuned) + Grad-CAM</span>
+</label>
+</div>
+</section>
+<hr class="border-outline-variant"/>
+<section class="flex flex-col gap-3">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">DISPLAY OPTIONS</h2>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Show Ground Truth Label</span>
+<input class="rounded text-primary border-outline-variant focus:ring-primary" id="gt-toggle" type="checkbox"/>
+</label>
+</section>
+<div class="mt-auto pt-4 border-t border-outline-variant hidden lg:block">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Active Specimen</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="specimen-id">C100P61ThinF_01</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 bg-surface p-6 flex flex-col gap-6 overflow-x-hidden">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-error border border-error bg-error-container/20 px-2.5 py-1 rounded tracking-wider" id="verdict-badge">PARASITIZED</span>
+<span class="hidden font-label-sm text-label-sm text-on-surface-variant border border-outline-variant bg-surface-container-low px-2 py-1 rounded" id="gt-badge">GT: PARASITIZED</span>
+</div>
+<div class="flex flex-wrap items-center gap-8">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Confidence</span>
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="metric-confidence">96.4%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Parasite Blobs</span>
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="metric-blobs">3</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Infected Area Ratio</span>
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="metric-ratio">4.12%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Inference Latency</span>
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums" id="metric-latency">14 ms</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">5-STAGE DIP PIPELINE FILMSTRIP</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1000x Oil Immersion · Giemsa Stain</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<img class="w-full aspect-square object-cover border-b border-outline-variant" data-alt="High-resolution brightfield microscopy image of a single Giemsa-stained human red blood cell on a clean pale alabaster background. Inside the pale pink erythrocyte cytoplasm, three distinct dark purple-magenta Plasmodium falciparum ring-stage parasite chromatin dots are clearly visible. Clinical scientific photography, sharp focus, neutral laboratory lighting, Swiss editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2UYkKO81iIDjsZevZZPTAcjU_astNUqW4pnj8fTy-i6Xdjd5LaKxCWpUt8YRl_-V20e8gvBm6ejV7VY6TBNdcXmF17O8skdz-E_XaVFvB9rYNJbNSBQWnszUPDrfPC10J-6cIxOBKmLXoEOepCEwh4RaxYqRDXAc4Z04TcjmXjAj6_fdVE_8emnyTh7kkSeAiroq4bW3LAjdhKln5256ZCT5M7SYoAOGIurIwCFytKRQk7Hl8f8RKopEAHbcBjA"/>
+<div class="p-3">
+<span class="font-label-md text-label-md text-on-surface">1. Original RGB</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<img class="w-full aspect-square object-cover border-b border-outline-variant" data-alt="Digital image processing segmentation mask of a single red blood cell, showing a crisp white circular erythrocyte silhouette against a pure black background with morphological erosion applied to remove outer membrane artifacts. High-contrast binary scientific visualization, clean edges, clinical hematology workstation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi8bS3FOWO3q2PFB2aYPG1b43j42Sb6QEGKm49KjuPe18P44GMgToAmQ20231K3NTWhp6_zSsn6CtC6_wL0AVpEZH0iTvIqEJiazb0AJrvwwjfn_caktet0fJIj4xpZxJqvB70zUl4S_NcYHZNi8osXPaUaNAw8vdDKE4fCG9lJhU0SrFUXX2-g4lnJfvTGLtQHfGtCMX32ktSczu_Cm3S-pYEQWGLM993G_yBkYhxDz3Xm0Gu_DnqE7Q8TeDunw"/>
+<div class="p-3">
+<span class="font-label-md text-label-md text-on-surface">2. Eroded Cell Mask</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<img class="w-full aspect-square object-cover border-b border-outline-variant" data-alt="Grayscale morphological black-hat transform image derived from the green channel and L*a*b* color space of a malaria-infected red blood cell. Three bright white high-intensity spots corresponding to parasite chromatin stand out sharply against a dark charcoal circular cell region. Scientific image analysis visualization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmbChjj11z06vFdTzHzOD4HuHMOU-vm3kklPI8LChrfvYPXcglDrQD28j3JQLXzLlvL6d-igzjS9Ouav6G56-9wtJEOFhL6ko2xxJxYkpZosAlaAqH3gOErhK0gcsgxTSPjqswqJG0Mre7g6J8slt6m4jxzqCzxV5ZAqkfaGXBk1HJ_r41a4zr8T_XQnVDTRjT4EuCVMebGwUTa_pCVSAiukMix_qFz6wkR3nOoBHP8QHTOkp0fITtgo-oZUe4dA"/>
+<div class="p-3">
+<span class="font-label-md text-label-md text-on-surface">3. Green / L*a*b* Black-Hat</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<img class="w-full aspect-square object-cover border-b border-outline-variant" data-alt="Clean binary thresholded parasite mask showing three isolated bright white connected-component blobs on a pure black background, representing segmented Plasmodium ring-stage nuclei inside a red blood cell. Crisp scientific computer vision output, zero noise, high contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBooEhzr_VF3yJgOWpMq7jVVdqgb6AidW_q3215PprLHQrJ6tNQyYfR-c3ym7HSiQ76fi3Q6VFbqlvpmz71Y9Eq5POP5DO-AvP9PKC7Rg3VlDgU2Ja4_W1Lc-fwMayhOqJVIcQOu4Wp4odFkiT8TUyMMR9MItJtCwQs7UJOhhk-yMQ756OZqZSTVKVurRGQ0v5SQEyvXS798xQHyfYmBCerJE5d6Z3tQaDaMEkcEANtLODsorH7cy9oB5ctSy9UKw"/>
+<div class="p-3">
+<span class="font-label-md text-label-md text-on-surface">4. Binary Parasite Mask</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<img class="w-full aspect-square object-cover border-b border-outline-variant" data-alt="Giemsa-stained red blood cell microscopy image overlaid with crisp crimson contour outlines around three detected malaria parasite blobs and a subtle semi-transparent Grad-CAM activation heatmap concentrated over the infected regions. Clinical diagnostic visualization, restrained scientific palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjQ08RocRtV9ukZPEFVaqCfQRod2UFfhsBXjk4Mkg4rsx1Quzmts8oNXceMxb-4JUJYcgFzcoITIS3f2S28d_qidrrE9x3VWr1MfPYcYT0ZvoaMdn_kj9kR0jybFD3tCSkFHEXnSxO_WZZzKaBKxUaeEJ80PyotzLHTh9ZP8vd25joHgK2TmggPLC5KbUY35Ttbl6ErZovDe_KPuuKrRh_-5ArfGhnoMDKTQ8iUdB1iVRkrDtPOPndNDdd5Du5xA"/>
+<div class="p-3">
+<span class="font-label-md text-label-md text-on-surface">5. Contour &amp; Grad-CAM Overlay</span>
+</div>
+</article>
+</div>
+</section>
+<section class="flex flex-col gap-3">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">QUANTITATIVE FEATURE READOUT</h2>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-2.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-1/3">Morphological</th>
+<th class="py-2.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-1/3">Color</th>
+<th class="py-2.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-1/3">Texture</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Total Parasite Area</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-area">742 px</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Green Channel Min</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-green">42</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">GLCM Contrast</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-contrast">18.42</span>
+</div>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Blob Count</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-blobs">3</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">L*a*b* a* Peak</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-lab">164</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">GLCM Homogeneity</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-homogeneity">0.87</span>
+</div>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Max Eccentricity</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-eccentricity">0.68</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">HSV Saturation Mean</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-hsv">0.49</span>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center justify-between gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">LBP Entropy</span>
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums" id="feat-lbp">3.14</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const gtToggle = document.getElementById('gt-toggle');
+    const gtBadge = document.getElementById('gt-badge');
+    const classifierRadios = document.querySelectorAll('input[name="classifier"]');
+    const randomBtn = document.getElementById('random-cell-btn');
+
+    const metricConfidence = document.getElementById('metric-confidence');
+    const metricLatency = document.getElementById('metric-latency');
+    const metricBlobs = document.getElementById('metric-blobs');
+    const metricRatio = document.getElementById('metric-ratio');
+    const verdictBadge = document.getElementById('verdict-badge');
+    const specimenId = document.getElementById('specimen-id');
+
+    const classifierMetrics = {
+      svm: { confidence: '96.4%', latency: '14 ms' },
+      rf: { confidence: '94.1%', latency: '19 ms' },
+      mobilenet: { confidence: '98.7%', latency: '42 ms' }
+    };
+
+    let isParasitized = true;
+
+    gtToggle.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        gtBadge.classList.remove('hidden');
+      } else {
+        gtBadge.classList.add('hidden');
+      }
+    });
+
+    classifierRadios.forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        const selected = classifierMetrics[e.target.value];
+        if (selected) {
+          metricConfidence.textContent = selected.confidence;
+          metricLatency.textContent = selected.latency;
+        }
+      });
+    });
+
+    randomBtn.addEventListener('click', () => {
+      isParasitized = !isParasitized;
+      if (isParasitized) {
+        verdictBadge.textContent = 'PARASITIZED';
+        verdictBadge.className = 'font-label-sm text-label-sm text-error border border-error bg-error-container/20 px-2.5 py-1 rounded tracking-wider';
+        gtBadge.textContent = 'GT: PARASITIZED';
+        metricBlobs.textContent = '3';
+        metricRatio.textContent = '4.12%';
+        specimenId.textContent = 'C100P61ThinF_01';
+      } else {
+        verdictBadge.textContent = 'UNINFECTED';
+        verdictBadge.className = 'font-label-sm text-label-sm text-secondary border border-secondary bg-secondary-container/20 px-2.5 py-1 rounded tracking-wider';
+        gtBadge.textContent = 'GT: UNINFECTED';
+        metricBlobs.textContent = '0';
+        metricRatio.textContent = '0.00%';
+        specimenId.textContent = 'C100P61ThinF_08';
+      }
+    });
+  </script>
+</body></html>
